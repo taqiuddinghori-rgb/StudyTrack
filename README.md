@@ -24,7 +24,7 @@ StudyTrack is a Flask + MongoDB web app that helps students create study schedul
 
 ### 1. Clone the repo
 ```bash
-git clone https://github.com/yourusername/studytrack.git
+git clone https://github.com/taqiuddinghori-rgb/StudyTrack.git
 cd studytrack
 ```
 
