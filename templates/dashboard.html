@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Welcome, {{ session.get("name") }}</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>Total Study Time</h3>
+        <p>{{ total_minutes }} mins</p>
+    </div>
+    <div class="stat-card">
+        <h3>Sessions Completed</h3>
+        <p>{{ completed_sessions }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Completion</h3>
+        <p>{{ completion_percentage }}%</p>
+    </div>
+    <div class="stat-card">
+        <h3>Current Streak</h3>
+        <p>{{ streak }} days</p>
+    </div>
+</div>
+
+<div class="grid-two">
+    <div class="card">
+        <h2>Add Study Topic</h2>
+        <form method="POST" action="{{ url_for('add_topic') }}">
+            <input type="text" name="title" placeholder="Topic name" required>
+            <input type="number" step="0.5" name="goal_hours" placeholder="Goal hours" required>
+            <button type="submit">Add Topic</button>
+        </form>
+
+        <h2>Your Topics</h2>
+        {% for topic in topics %}
+            <div class="topic">
+                <strong>{{ topic.title }}</strong>
+                <p>Status: {{ topic.status }}</p>
+                <p>{{ topic.completed_minutes }} mins / {{ topic.goal_hours * 60 }} mins</p>
+            </div>
+        {% else %}
+            <p>No topics added yet.</p>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2>Weekly Progress</h2>
+        <canvas id="progressChart"></canvas>
+
+        <h2>Recent Sessions</h2>
+        {% for s in recent_sessions %}
+            <div class="session-item">
+                <strong>{{ s.topic_title }}</strong>
+                <p>{{ s.duration }} mins — {{ s.notes }}</p>
+            </div>
+        {% else %}
+            <p>No sessions logged yet.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
